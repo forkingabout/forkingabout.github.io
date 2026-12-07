@@ -10,6 +10,7 @@ permalink: /resources/
 - [Red Team Notes - Process Injection](https://www.ired.team/offensive-security/code-injection-process-injection)
 - [Red Team Notes - Defense Evasion](https://www.ired.team/offensive-security/defense-evasion)
 - [Red Team Notes - Persistence](https://www.ired.team/offensive-security/persistence)
+- [Malware Dev Blog](https://maldevblog.com/)
 
 # Miscellaneous 
 
