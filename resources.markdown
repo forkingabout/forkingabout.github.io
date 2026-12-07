@@ -11,6 +11,7 @@ permalink: /resources/
 - [Red Team Notes - Defense Evasion](https://www.ired.team/offensive-security/defense-evasion)
 - [Red Team Notes - Persistence](https://www.ired.team/offensive-security/persistence)
 - [Malware Dev Blog](https://maldevblog.com/)
+- [Linux Malware 2](https://cocomelonc.github.io/linux/2024/09/16/linux-hacking-2.html)
 
 # Miscellaneous 
 
