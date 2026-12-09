@@ -5,7 +5,7 @@ permalink: /maldev/
 ---
 
 <ul>
-  {% for post in site.categories.maldev %}
+  {% for post in site.categories.ML %}
     <li>
       <span>{{ post.date | date: "%b %-d, %Y" }}</span> — 
       <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
