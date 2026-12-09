@@ -16,3 +16,4 @@ permalink: /resources/
 # Miscellaneous 
 
 - [Cool terminal fonts :\)](https://www.programmingfonts.org/#courier-ibm-slashed)
+- [Massgravel](https://github.com/massgravel/microsoft-activation-scripts)
