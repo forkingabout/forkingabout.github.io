@@ -1,7 +1,7 @@
 ---
 layout: page
-title: Mal Dev 
-permalink: /maldev/
+title: ML 
+permalink: /ml/
 ---
 
 <ul>
