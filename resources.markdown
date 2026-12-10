@@ -19,6 +19,7 @@ permalink: /resources/
 - [EDR Evasion 5 \(Good\)](https://frereit.de/notes-on-av-evasion/)
 - [EDR Evasion 6](https://medium.com/@IglensonSecurity/dodging-the-guardian-how-malware-evades-edr-detections-72ed61896406)
 - [EDR Evasion 7](https://medium.com/@mathias.fuchs/ghosts-in-the-endpoint-how-attackers-evade-modern-edr-solutions-90ff4a07fdc2)
+- [0xRick C2 Development](https://0xrick.github.io/misc/c2/)
 # Miscellaneous 
 
 - [Cool terminal fonts :\)](https://www.programmingfonts.org/#courier-ibm-slashed)
