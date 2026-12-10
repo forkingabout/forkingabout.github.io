@@ -1,7 +1,7 @@
 ---
 layout: page
-title: ML 
-permalink: /ml/
+title: Misc 
+permalink: /misc/
 ---
 
 <ul>
