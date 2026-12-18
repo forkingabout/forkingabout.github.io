@@ -1,0 +1,17 @@
+{%- comment -%}
+  Usage: {% include offsec-match.html tags="cloud" %}
+         {% include offsec-match.html tags="initial-access,phishing,cloud" %}
+  Needs offsec-collect.html to have run first.
+  Assigns offsec_match: the offsec posts carrying at least one of the given
+  tags, newest first, each post listed once.
+{%- endcomment -%}
+{%- assign want = include.tags | downcase | split: "," -%}
+{%- assign offsec_match = "" | split: "" -%}
+{%- for p in offsec_posts -%}
+  {%- assign ptags = p.tags | concat: p.categories | join: "," | downcase | remove: "#" | split: "," -%}
+  {%- assign hit = false -%}
+  {%- for w in want -%}
+    {%- if ptags contains w -%}{%- assign hit = true -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if hit -%}{%- assign offsec_match = offsec_match | push: p -%}{%- endif -%}
+{%- endfor -%}

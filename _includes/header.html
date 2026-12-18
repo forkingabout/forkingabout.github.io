@@ -1,0 +1,30 @@
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title | strip | escape }}</a>
+    <nav class="site-nav" aria-label="Sections">
+      {%- for path in site.header_pages -%}
+        {%- assign nav_page = site.pages | where: "path", path | first -%}
+        {%- if nav_page.title -%}
+          {%- assign nav_current = false -%}
+          {%- if page.url == nav_page.url -%}
+            {%- assign nav_current = true -%}
+          {%- elsif page.date -%}
+            {%- comment -%} On a post, mark the section it belongs to. {%- endcomment -%}
+            {%- assign nav_ptags = page.tags | concat: page.categories | join: "," | downcase | remove: "#" | split: "," -%}
+            {%- assign nav_root = site.data.offsec.root_tag | default: "offsec" | downcase -%}
+            {%- if nav_page.layout == "offsec" -%}
+              {%- if nav_ptags contains nav_root -%}{%- assign nav_current = true -%}{%- endif -%}
+            {%- elsif nav_page.category -%}
+              {%- assign nav_key = nav_page.category | downcase -%}
+              {%- unless nav_ptags contains nav_root -%}
+                {%- assign nav_pcats = page.categories | join: "," | downcase | split: "," -%}
+                {%- if nav_pcats contains nav_key -%}{%- assign nav_current = true -%}{%- endif -%}
+              {%- endunless -%}
+            {%- endif -%}
+          {%- endif -%}
+          <a class="site-nav-link{% if nav_current %} is-current{% endif %}" href="{{ nav_page.url | relative_url }}"{% if nav_current %} aria-current="{% if page.url == nav_page.url %}page{% else %}true{% endif %}"{% endif %}>{{ nav_page.title | escape }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </nav>
+  </div>
+</header>

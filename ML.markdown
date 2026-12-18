@@ -1,15 +1,6 @@
 ---
-layout: page
-title: ML 
+layout: category
+title: "ML & AI"
+category: ML
 permalink: /ml/
 ---
-
-<ul>
-  {% for post in site.categories.ML %}
-    <li>
-      <span>{{ post.date | date: "%b %-d, %Y" }}</span> — 
-      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-    </li>
-  {% endfor %}
-</ul>
-

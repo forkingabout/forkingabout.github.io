@@ -1,0 +1,91 @@
+---
+layout: default
+---
+{%- comment -%}
+  The OffSec page: category tree on the left, posts on the right.
+  Sections come from _data/offsec.yml; posts are filed by their tags.
+  Clicking a section in the tree filters the right-hand side to it.
+{%- endcomment -%}
+{%- include offsec-collect.html -%}
+
+<div class="offsec-layout">
+  <aside class="offsec-sidebar">
+    {%- include offsec-sidebar.html current=page.url -%}
+  </aside>
+
+  <div class="offsec-main">
+    <header class="page-header">
+      <h1 class="page-title">{{ page.title | escape }}</h1>
+      {%- if offsec_cfg.intro -%}
+      <p class="page-intro">{{ offsec_cfg.intro | escape }}</p>
+      {%- endif -%}
+    </header>
+
+    {{ content }}
+
+    {%- for s in offsec_cfg.sections -%}
+      {%- include offsec-match.html tags=s.tag -%}
+      <section class="offsec-section" data-tag="{{ s.tag }}" data-group="{{ s.tag }}" aria-labelledby="sec-{{ s.tag }}">
+        <h2 class="offsec-section-title" id="sec-{{ s.tag }}">{{ s.title | escape }}</h2>
+        {%- if offsec_match.size > 0 -%}
+          {%- include post-list.html posts=offsec_match -%}
+        {%- elsif s.children == nil -%}
+          <p class="empty-note">Nothing filed here yet. Tag a post <code>{{ offsec_root }}</code> and <code>{{ s.tag }}</code> to add it.</p>
+        {%- endif -%}
+      </section>
+
+      {%- for c in s.children -%}
+        {%- include offsec-match.html tags=c.tag -%}
+        <section class="offsec-section offsec-section-child" data-tag="{{ c.tag }}" data-group="{{ s.tag }}" aria-labelledby="sec-{{ c.tag }}">
+          <p class="offsec-section-parent">{{ s.title | escape }}</p>
+          <h2 class="offsec-section-title" id="sec-{{ c.tag }}">{{ c.title | escape }}</h2>
+          {%- if offsec_match.size > 0 -%}
+            {%- include post-list.html posts=offsec_match -%}
+          {%- else -%}
+            <p class="empty-note">Nothing filed here yet. Tag a post <code>{{ offsec_root }}</code> and <code>{{ c.tag }}</code> to add it.</p>
+          {%- endif -%}
+        </section>
+      {%- endfor -%}
+    {%- endfor -%}
+
+    {%- if offsec_uncat.size > 0 -%}
+      <section class="offsec-section" data-tag="uncategorised" data-group="uncategorised" aria-labelledby="sec-uncategorised">
+        <h2 class="offsec-section-title" id="sec-uncategorised">Uncategorised</h2>
+        <p class="empty-note">These carry <code>{{ offsec_root }}</code> but no section tag from <code>_data/offsec.yml</code>.</p>
+        {%- include post-list.html posts=offsec_uncat -%}
+      </section>
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+(function () {
+  var sections = document.querySelectorAll('.offsec-section');
+  var links = document.querySelectorAll('.offsec-nav [data-filter]');
+  var main = document.querySelector('.offsec-main');
+
+  function apply(scroll) {
+    var tag = decodeURIComponent(location.hash.replace(/^#/, '')).toLowerCase();
+    var known = false;
+    sections.forEach(function (s) { if (s.dataset.tag === tag) known = true; });
+    if (!known) tag = '';
+
+    // A top-level section shows itself and its children; a child shows only itself.
+    sections.forEach(function (s) {
+      s.hidden = !(tag === '' || s.dataset.tag === tag || s.dataset.group === tag);
+    });
+    links.forEach(function (a) {
+      var on = a.dataset.filter === tag;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    if (scroll && main) {
+      var top = main.getBoundingClientRect().top + window.pageYOffset - 24;
+      if (window.pageYOffset > top) window.scrollTo(0, top);
+    }
+  }
+
+  window.addEventListener('hashchange', function () { apply(true); });
+  apply(false);
+})();
+</script>

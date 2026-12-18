@@ -1,0 +1,11 @@
+Fonts in this folder, all under the SIL Open Font License, Version 1.1
+(https://openfontlicense.org):
+
+- Geist (geist-latin-wght-*.woff2), by Vercel. Taken from the Fontsource
+  package @fontsource-variable/geist, Latin subset.
+- Terminess Nerd Font Mono (terminess-nerd-mono-*.woff2): Terminus TTF by
+  Dimitar Toshkov Zhekov and Tilman Blumenbach, renamed Terminess and patched
+  with icons by the Nerd Fonts project (https://www.nerdfonts.com). Subset to
+  Latin text, box drawing and Powerline glyphs, with the icon glyphs split
+  into terminess-nerd-mono-icons.woff2, which browsers only download when a
+  page uses an icon.

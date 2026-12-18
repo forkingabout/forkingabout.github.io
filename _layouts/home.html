@@ -1,37 +1,47 @@
 ---
 layout: default
 ---
+{%- comment -%}
+  Home page: site intro, then the latest few posts from each top-bar section
+  (OffSec, ML & AI, Miscellaneous), in the order set by header_pages.
+{%- endcomment -%}
+{%- include offsec-collect.html -%}
 
-<div class="home">
-  {%- if page.title -%}
-    <h1 class="page-heading">{{ page.title }}</h1>
-  {%- endif -%}
+<div class="column">
+  <header class="home-hero">
+    <h1 class="home-title">{{ site.title | strip | escape }}</h1>
+    <p class="home-desc">{{ site.description | strip | escape }}</p>
+  </header>
 
   {{ content }}
 
-  {%- for category in site.categories -%}
-    {%- assign category_name = category[0] -%}
-    {%- assign category_posts = category[1] -%}
+  {%- for path in site.header_pages -%}
+    {%- assign sec_page = site.pages | where: "path", path | first -%}
+    {%- if sec_page == nil -%}{%- continue -%}{%- endif -%}
 
-    <h2 class="post-list-heading">{{ category_name | capitalize }}</h2>
-    <ul class="post-list">
-      {%- for post in category_posts limit:3 -%}
-        <li>
-          {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-          <span class="post-meta">{{ post.date | date: date_format }}</span>
-          <h3>
-            <a class="post-link" href="{{ post.url | relative_url }}">
-              {{ post.title | escape }}
-            </a>
-          </h3>
-          {%- if site.show_excerpts -%}
-            {{ post.excerpt }}
-          {%- endif -%}
-        </li>
+    {%- if sec_page.layout == "offsec" -%}
+      {%- assign sec_posts = offsec_posts -%}
+    {%- else -%}
+      {%- assign sec_key = sec_page.category | downcase -%}
+      {%- assign sec_posts = "" | split: "" -%}
+      {%- for p in site.posts -%}
+        {%- assign pcats = p.categories | join: "," | downcase | split: "," -%}
+        {%- if pcats contains sec_key -%}{%- assign sec_posts = sec_posts | push: p -%}{%- endif -%}
       {%- endfor -%}
-    </ul>
-    <p><a href="{{ '/' | append: category_name | downcase | relative_url }}/">View all {{ category_name }} posts &rarr;</a></p>
+    {%- endif -%}
+
+    {%- if sec_posts.size > 0 -%}
+    <section class="home-section" aria-labelledby="home-{{ forloop.index }}">
+      <div class="home-section-head">
+        <h2 class="home-section-title" id="home-{{ forloop.index }}">
+          <a href="{{ sec_page.url | relative_url }}">{{ sec_page.title | escape }}</a>
+        </h2>
+        {%- if sec_posts.size > 3 -%}
+        <a class="home-section-more" href="{{ sec_page.url | relative_url }}">All {{ sec_posts.size }} posts</a>
+        {%- endif -%}
+      </div>
+      {%- include post-list.html posts=sec_posts limit=3 -%}
+    </section>
+    {%- endif -%}
   {%- endfor -%}
-
 </div>
-

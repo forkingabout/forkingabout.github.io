@@ -2,7 +2,8 @@
 layout: post
 title:  "Test Post 2"
 date:   2026-11-24 23:42:00 +0000
-categories: offsec ML 
+categories: ML
+tags: [offsec, code-execution-injection]
 ---
 
 # Test Post 

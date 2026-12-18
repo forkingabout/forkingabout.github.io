@@ -1,0 +1,67 @@
+{%- comment -%}
+  Left-hand Offsec navigation. Needs offsec-collect.html to have run first.
+  Usage: {% include offsec-sidebar.html current=page.url %}
+  Each section links to /offsec/#<tag> and lists the posts filed under it.
+{%- endcomment -%}
+{%- assign offsec_base = "/offsec/" | relative_url -%}
+<nav class="offsec-nav" aria-label="Offsec sections">
+  <a class="offsec-nav-all" data-filter="" href="{{ offsec_base }}">
+    All {{ offsec_title | escape }} posts <span class="offsec-count">{{ offsec_posts.size }}</span>
+  </a>
+
+  <ul class="offsec-tree">
+  {%- for s in offsec_cfg.sections -%}
+    {%- assign group_tags = s.tag -%}
+    {%- for c in s.children -%}{%- assign group_tags = group_tags | append: "," | append: c.tag -%}{%- endfor -%}
+    {%- include offsec-match.html tags=group_tags -%}
+    {%- assign group_count = offsec_match.size -%}
+    <li class="offsec-node offsec-level-1">
+      <a class="offsec-node-link" data-filter="{{ s.tag }}" href="{{ offsec_base }}#{{ s.tag }}">
+        {{ s.title | escape }} <span class="offsec-count">{{ group_count }}</span>
+      </a>
+
+      {%- include offsec-match.html tags=s.tag -%}
+      {%- if offsec_match.size > 0 -%}
+      <ul class="offsec-post-links">
+        {%- for p in offsec_match -%}
+        <li><a href="{{ p.url | relative_url }}"{% if p.url == include.current %} class="current" aria-current="page"{% endif %}>{{ p.title | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+      {%- endif -%}
+
+      {%- if s.children -%}
+      <ul class="offsec-subtree">
+        {%- for c in s.children -%}
+        {%- include offsec-match.html tags=c.tag -%}
+        <li class="offsec-node offsec-level-2">
+          <a class="offsec-node-link" data-filter="{{ c.tag }}" href="{{ offsec_base }}#{{ c.tag }}">
+            {{ c.title | escape }} <span class="offsec-count">{{ offsec_match.size }}</span>
+          </a>
+          {%- if offsec_match.size > 0 -%}
+          <ul class="offsec-post-links">
+            {%- for p in offsec_match -%}
+            <li><a href="{{ p.url | relative_url }}"{% if p.url == include.current %} class="current" aria-current="page"{% endif %}>{{ p.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+          {%- endif -%}
+        </li>
+        {%- endfor -%}
+      </ul>
+      {%- endif -%}
+    </li>
+  {%- endfor -%}
+
+  {%- if offsec_uncat.size > 0 -%}
+    <li class="offsec-node offsec-level-1 offsec-uncat">
+      <a class="offsec-node-link" data-filter="uncategorised" href="{{ offsec_base }}#uncategorised">
+        Uncategorised <span class="offsec-count">{{ offsec_uncat.size }}</span>
+      </a>
+      <ul class="offsec-post-links">
+        {%- for p in offsec_uncat -%}
+        <li><a href="{{ p.url | relative_url }}"{% if p.url == include.current %} class="current" aria-current="page"{% endif %}>{{ p.title | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </li>
+  {%- endif -%}
+  </ul>
+</nav>

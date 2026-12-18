@@ -1,0 +1,20 @@
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <p class="site-footer-desc">{{ site.description | strip | escape }}</p>
+    <nav class="site-footer-links" aria-label="More">
+      {%- for path in site.footer_pages -%}
+        {%- assign foot_page = site.pages | where: "path", path | first -%}
+        {%- if foot_page.title -%}
+          <a href="{{ foot_page.url | relative_url }}">{{ foot_page.title | escape }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if site.github_username -%}
+        <a href="https://github.com/{{ site.github_username | cgi_escape | escape }}">GitHub</a>
+      {%- endif -%}
+      {%- if site.email -%}
+        <a href="mailto:{{ site.email | strip }}">Email</a>
+      {%- endif -%}
+      <a href="{{ 'feed.xml' | relative_url }}">RSS</a>
+    </nav>
+  </div>
+</footer>

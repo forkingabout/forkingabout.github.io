@@ -1,0 +1,47 @@
+# Offsec sidebar taxonomy.
+#
+# Every post that belongs under the Offsec tab must carry the root tag
+# (offsec), plus the tag of the section it should be filed under, e.g.
+#
+#   tags: [offsec, evasion]
+#   tags: [offsec, cloud]
+#   tags: [offsec, lateral-movement-and-privilege-escalation]
+#
+# Tags are matched case-insensitively. A post tagged with offsec but with
+# none of the tags below is listed under "Uncategorised" so it never vanishes.
+#
+# To add a section, add an entry here; the sidebar and Offsec page pick it up
+# automatically. "tag" is the title in lower case with spaces turned into
+# hyphens.
+
+root_tag: offsec
+
+# Display name used on the home page, sidebar and post breadcrumbs.
+title: OffSec
+
+# One line under the OffSec page heading. Delete it to show nothing.
+intro: Offensive security research, filed by stage of an engagement.
+
+sections:
+  - title: Initial Access
+    tag: initial-access
+    children:
+      - title: Phishing
+        tag: phishing
+      - title: Cloud
+        tag: cloud
+      - title: Web
+        tag: web
+      - title: Network Services
+        tag: network-services
+
+  - title: Lateral Movement And Privilege Escalation
+    tag: lateral-movement-and-privilege-escalation
+
+  - title: Post Exploitation And Persistence
+    tag: post-exploitation-and-persistence
+    children:
+      - title: Code Execution / Injection
+        tag: code-execution-injection
+      - title: Evasion
+        tag: evasion

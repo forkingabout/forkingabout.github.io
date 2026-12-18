@@ -1,0 +1,14 @@
+{%- comment -%}
+  Usage: {% include post-list.html posts=some_posts %}
+  Optional: limit=3
+{%- endcomment -%}
+{%- assign date_format = site.minima.date_format | default: "%-d %b %Y" -%}
+{%- assign list_limit = include.limit | default: 10000 -%}
+<ul class="post-list">
+  {%- for p in include.posts limit: list_limit -%}
+  <li class="post-list-item">
+    <time class="post-list-date" datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: date_format }}</time>
+    <a class="post-list-link" href="{{ p.url | relative_url }}">{{ p.title | escape }}</a>
+  </li>
+  {%- endfor -%}
+</ul>

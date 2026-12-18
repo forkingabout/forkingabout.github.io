@@ -29,10 +29,23 @@ url: "https://forkingabout.github.io"
 #twitter_username: forkingabout 
 github_username: forkingabout 
 
+# Top navigation bar: these pages, in this order. Titles come from each
+# page's front matter (e.g. title: "ML & AI" in ML.markdown).
+header_pages:
+  - offsec.markdown
+  - ML.markdown
+  - misc.markdown
+
+# Linked from the footer instead of the top bar.
+footer_pages:
+  - resources.markdown
+  - about.markdown
+
 # Build settings
 theme: minima
 plugins:
   - jekyll-feed
+  - jekyll-seo-tag
 
 # Exclude from processing.
 # The following items will not be processed, by default.

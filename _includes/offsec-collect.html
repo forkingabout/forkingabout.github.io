@@ -1,0 +1,41 @@
+{%- comment -%}
+  Gathers everything the Offsec pages need. Variables assigned here are
+  available to the template that includes this file:
+
+    offsec_cfg     site.data.offsec
+    offsec_root    the root tag (offsec)
+    offsec_posts   every post tagged with the root tag, newest first
+    offsec_known   every section tag defined in _data/offsec.yml
+    offsec_uncat   offsec posts that carry none of the known section tags
+
+  A post's tags and categories are both read, lower-cased, with any leading
+  "#" removed, so `tags: [offsec, Evasion]` and `tags: ["#offsec", evasion]`
+  both work.
+{%- endcomment -%}
+{%- assign offsec_cfg = site.data.offsec -%}
+{%- assign offsec_root = offsec_cfg.root_tag | default: "offsec" | downcase -%}
+{%- assign offsec_title = offsec_cfg.title | default: "OffSec" -%}
+
+{%- assign offsec_known = "" | split: "" -%}
+{%- for s in offsec_cfg.sections -%}
+  {%- assign offsec_known = offsec_known | push: s.tag -%}
+  {%- for c in s.children -%}
+    {%- assign offsec_known = offsec_known | push: c.tag -%}
+  {%- endfor -%}
+{%- endfor -%}
+
+{%- assign offsec_posts = "" | split: "" -%}
+{%- assign offsec_uncat = "" | split: "" -%}
+{%- for p in site.posts -%}
+  {%- assign ptags = p.tags | concat: p.categories | join: "," | downcase | remove: "#" | split: "," -%}
+  {%- if ptags contains offsec_root -%}
+    {%- assign offsec_posts = offsec_posts | push: p -%}
+    {%- assign filed = false -%}
+    {%- for k in offsec_known -%}
+      {%- if ptags contains k -%}{%- assign filed = true -%}{%- endif -%}
+    {%- endfor -%}
+    {%- unless filed -%}
+      {%- assign offsec_uncat = offsec_uncat | push: p -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}

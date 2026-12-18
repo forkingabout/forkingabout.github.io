@@ -1,0 +1,69 @@
+---
+layout: default
+---
+{%- comment -%}
+  A single post. OffSec posts get a breadcrumb back to their sections on the
+  OffSec page; other posts get a link back to their section page (e.g. ML & AI).
+  The category tree itself only appears on the OffSec page.
+{%- endcomment -%}
+{%- include offsec-collect.html -%}
+{%- assign ptags = page.tags | concat: page.categories | join: "," | downcase | remove: "#" | split: "," -%}
+{%- assign is_offsec = false -%}
+{%- if ptags contains offsec_root -%}{%- assign is_offsec = true -%}{%- endif -%}
+{%- assign date_format = site.minima.date_format | default: "%-d %B %Y" -%}
+
+<article class="column post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+  <header class="post-header">
+    <nav class="crumbs" aria-label="Filed under">
+      {%- if is_offsec -%}
+        {%- assign offsec_url = '/offsec/' | relative_url -%}
+        {%- assign crumb_links = "" | split: "" -%}
+        {%- for s in offsec_cfg.sections -%}
+          {%- if ptags contains s.tag -%}
+            {%- capture one -%}<a href="{{ offsec_url }}#{{ s.tag }}">{{ s.title | escape }}</a>{%- endcapture -%}
+            {%- assign crumb_links = crumb_links | push: one -%}
+          {%- endif -%}
+          {%- for c in s.children -%}
+            {%- if ptags contains c.tag -%}
+              {%- capture one -%}<a href="{{ offsec_url }}#{{ c.tag }}" title="{{ s.title | escape }}">{{ c.title | escape }}</a>{%- endcapture -%}
+              {%- assign crumb_links = crumb_links | push: one -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+        <a href="{{ offsec_url }}">{{ offsec_title | escape }}</a>
+        {%- if crumb_links.size > 0 -%}<span class="crumb-sep" aria-hidden="true">›</span>{{ crumb_links | join: ", " }}{%- endif -%}
+      {%- else -%}
+        {%- for cat in page.categories -%}
+          {%- assign cat_url = '/' | append: cat | downcase | append: '/' -%}
+          {%- assign cat_page = site.pages | where: "url", cat_url | first -%}
+          {%- if cat_page -%}
+            <a href="{{ cat_page.url | relative_url }}">{{ cat_page.title | escape }}</a>
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </nav>
+
+    <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: date_format }}</time>
+      {%- if page.author -%}
+        <span class="post-author" itemprop="author" itemscope itemtype="http://schema.org/Person">, <span class="p-author h-card" itemprop="name">{{ page.author | escape }}</span></span>
+      {%- endif -%}
+    </p>
+
+    {%- if page.image -%}
+      {%- assign cover_src = page.image.path | default: page.image -%}
+      {%- unless cover_src contains "://" -%}{%- assign cover_src = cover_src | relative_url -%}{%- endunless -%}
+      <figure class="post-cover">
+        <img src="{{ cover_src }}" alt="{{ page.image_alt | default: '' | escape }}" fetchpriority="high">
+      </figure>
+    {%- endif -%}
+  </header>
+
+  <div class="prose post-content e-content" itemprop="articleBody">
+    {{ content }}
+  </div>
+
+  <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
+</article>

@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{%- comment -%}
+  A section page listing every post in one category.
+  Front matter: title (shown in the top bar) and category (as used in posts,
+  e.g. `categories: ML`). Matching ignores case.
+{%- endcomment -%}
+{%- assign cat_key = page.category | downcase -%}
+{%- assign cat_posts = "" | split: "" -%}
+{%- for p in site.posts -%}
+  {%- assign pcats = p.categories | join: "," | downcase | split: "," -%}
+  {%- if pcats contains cat_key -%}{%- assign cat_posts = cat_posts | push: p -%}{%- endif -%}
+{%- endfor -%}
+
+<div class="column">
+  <header class="page-header">
+    <h1 class="page-title">{{ page.title | escape }}</h1>
+  </header>
+
+  {{ content }}
+
+  {%- if cat_posts.size > 0 -%}
+    {%- include post-list.html posts=cat_posts -%}
+  {%- else -%}
+    <p class="empty-note">No posts yet. Add <code>categories: {{ page.category }}</code> to a post to list it here.</p>
+  {%- endif -%}
+</div>

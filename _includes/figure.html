@@ -1,0 +1,18 @@
+{%- comment -%}
+  An image with an optional caption, for use inside a post:
+
+    {% include figure.html src="/assets/images/posts/my-post/diagram.png" alt="What the image shows" caption="Optional caption" %}
+
+  src      path from the site root, or a full https:// URL
+  alt      text read out by screen readers and shown if the image fails (always set it)
+  caption  optional text shown under the image
+  narrow   set narrow=true to show the image at its own size instead of full column width
+{%- endcomment -%}
+{%- assign fig_src = include.src -%}
+{%- unless fig_src contains "://" -%}{%- assign fig_src = fig_src | relative_url -%}{%- endunless -%}
+<figure class="figure{% if include.narrow %} is-narrow{% endif %}">
+  <img src="{{ fig_src }}" alt="{{ include.alt | default: '' | escape }}" loading="lazy" decoding="async">
+  {%- if include.caption -%}
+  <figcaption>{{ include.caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>
+  {%- endif -%}
+</figure>
