@@ -18,6 +18,8 @@ layout: default
   {%- for path in site.header_pages -%}
     {%- assign sec_page = site.pages | where: "path", path | first -%}
     {%- if sec_page == nil -%}{%- continue -%}{%- endif -%}
+    {%- comment -%} Only post sections (OffSec, or pages with a category) appear here; Resources does not. {%- endcomment -%}
+    {%- if sec_page.layout != "offsec" and sec_page.category == nil -%}{%- continue -%}{%- endif -%}
 
     {%- if sec_page.layout == "offsec" -%}
       {%- assign sec_posts = offsec_posts -%}
