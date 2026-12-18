@@ -70,7 +70,7 @@ Now we will use Donut to generate the shell code 64-bit shellcode with python fo
 We will use the loader kindly provided to everyone [here](https://infosecfacts.github.io/content/Evading%20Defender%20with%20Python%20and%20Meterpreter%20Shellcode:%20Part%201.html#finding-a-simple-shellcode-loader-to-get-started) by Infosecfacts
 
 
-Donut doesn't exactly generate the shellcode as needed. Open the file in vim and run the following:
+Donut doesn't exactly generate the shellcode as needed. Run the following in PowerShell to sort out the formatting:
 
 ```
  (Get-Content .\SockTail-PIE.py -Raw) -replace '"\s*\r?\n\s*buff?\s*\+=\s*"', '' -replace '\bbuf\s*=\s*"', 'buf = b"' | Set-Content .\SockTail-PIE-Formatted.py -NoNewline
