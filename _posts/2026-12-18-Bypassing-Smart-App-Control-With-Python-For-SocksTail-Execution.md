@@ -8,8 +8,8 @@ tags: [offsec, code-execution-injection]
 
 # Resources
 
-- https://www.redteam.cafe/red-team/golang/converting-your-go-bins-to-shellcode-and-using-them-in-c
-
+- [Converting Your Go Bins To Shellcode And Using Them In C](https://www.redteam.cafe/red-team/golang/converting-your-go-bins-to-shellcode-and-using-them-in-c)
+- [Evading Defender with Python and Meterpreter Shellcode - Infosecfacts](https://infosecfacts.github.io/content/Evading%20Defender%20with%20Python%20and%20Meterpreter%20Shellcode:%20Part%201.html#finding-a-simple-shellcode-loader-to-get-started)
 
 
 # Prerequisites
@@ -67,7 +67,7 @@ Now we will use Donut to generate the shell code 64-bit shellcode with python fo
 
 # Testing The Loader
 
-We will use the loader kindly provided by infosecfacts (https://infosecfacts.github.io/content/Evading%20Defender%20with%20Python%20and%20Meterpreter%20Shellcode:%20Part%201.html#finding-a-simple-shellcode-loader-to-get-started)[here].
+We will use the loader kindly provided to everyone [here](https://infosecfacts.github.io/content/Evading%20Defender%20with%20Python%20and%20Meterpreter%20Shellcode:%20Part%201.html#finding-a-simple-shellcode-loader-to-get-started) by Infosecfacts
 
 
 Donut doesn't exactly generate the shellcode as needed. Open the file in vim and run the following:
