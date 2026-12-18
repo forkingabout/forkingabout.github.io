@@ -321,6 +321,28 @@ button { font: inherit; }
   border-left: 2px solid var(--amber); color: var(--muted);
 }
 
+/* Callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] (see _plugins/callouts.rb) */
+.prose blockquote.callout {
+  --callout: #7AA7E8;
+  padding: .85rem 1.1rem .9rem 1.1rem;
+  border-left: 3px solid var(--callout);
+  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--callout) 8%, transparent);
+  color: var(--text);
+}
+.prose blockquote.callout > :last-child { margin-bottom: 0; }
+.prose blockquote.callout p { margin-bottom: .7rem; }
+.prose .callout-title {
+  display: flex; align-items: center; gap: .5rem;
+  margin: 0 0 .35rem !important;
+  color: var(--callout); font-weight: 600; font-size: .95rem; letter-spacing: .005em;
+}
+.callout-icon { flex: none; width: 1.05em; height: 1.05em; }
+.prose blockquote.callout-tip       { --callout: #8FC27E; }
+.prose blockquote.callout-important { --callout: #C29AE6; }
+.prose blockquote.callout-warning   { --callout: #E3A857; }
+.prose blockquote.callout-caution   { --callout: #E6817F; }
+
 .prose hr { border: 0; border-top: 1px solid var(--line-strong); margin: 2.75rem 0; }
 
 .prose table {

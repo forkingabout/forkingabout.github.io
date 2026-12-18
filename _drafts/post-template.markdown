@@ -32,6 +32,23 @@ are different files.
 
 Click any image in a post to see it full size.
 
+## Callouts
+
+> [!NOTE]
+> Background the reader should know.
+
+> [!TIP]
+> A quicker way to do something.
+
+> [!IMPORTANT]
+> Something the reader must not miss.
+
+> [!WARNING] OPSEC
+> Text after the marker becomes the title, like this one.
+
+> [!CAUTION]
+> Something that can break a box or get you caught.
+
 ## Code
 
 {% highlight bash %}
