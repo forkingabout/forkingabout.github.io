@@ -22,47 +22,46 @@ title: Fork's Blog
 email: forkingaround@atomicmail.io 
 description: >- # this means to ignore newlines until "baseurl:"
   My research in offensive security and related subjects. 
-  #baseurl: "/blog" # the subpath of your site, e.g. /blog
-  baseurl: ""
-  #url: "forkingaround.github.io" # the base hostname & protocol for your site, e.g. http://example.com
-  url: "https://forkingabout.github.io"
-  #twitter_username: forkingabout 
-  github_username: forkingabout 
+#baseurl: "/blog" # the subpath of your site, e.g. /blog
+baseurl: ""
+#url: "forkingaround.github.io" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://forkingabout.github.io"
+#twitter_username: forkingabout 
+github_username: forkingabout 
 
-  # Top navigation bar: these pages, in this order. Titles come from each
-  # page's front matter (e.g. title: "ML & AI" in ML.markdown).
-  header_pages:
-    - offsec.markdown
-      - ML.markdown
-        - misc.markdown
-          - resources.markdown
+# Top navigation bar: these pages, in this order. Titles come from each
+# page's front matter (e.g. title: "ML & AI" in ML.markdown).
+header_pages:
+  - offsec.markdown
+  - ML.markdown
+  - misc.markdown
+  - resources.markdown
 
-          # Linked from the footer instead of the top bar.
-          footer_pages:
-            - about.markdown
+# Linked from the footer instead of the top bar.
+footer_pages:
+  - about.markdown
 
-            # Build settings
-            theme: minima
-            plugins:
-              - jekyll-feed
-                - jekyll-seo-tag
+# Build settings
+theme: minima
+plugins:
+  - jekyll-feed
 
-                # Exclude from processing.
-                # The following items will not be processed, by default.
-                # Any item listed under the `exclude:` key here will be automatically added to
-                # the internal "default list".
-                #
-                # Excluded items can be processed by explicitly listing the directories or
-                # their entries' file path in the `include:` list.
-                #
-                # exclude:
-                #   - .sass-cache/
-                #   - .jekyll-cache/
-                #   - gemfiles/
-                #   - Gemfile
-                #   - Gemfile.lock
-                #   - node_modules/
-                #   - vendor/bundle/
-                #   - vendor/cache/
-                #   - vendor/gems/
-                #   - vendor/ruby/
+# Exclude from processing.
+# The following items will not be processed, by default.
+# Any item listed under the `exclude:` key here will be automatically added to
+# the internal "default list".
+#
+# Excluded items can be processed by explicitly listing the directories or
+# their entries' file path in the `include:` list.
+#
+# exclude:
+#   - .sass-cache/
+#   - .jekyll-cache/
+#   - gemfiles/
+#   - Gemfile
+#   - Gemfile.lock
+#   - node_modules/
+#   - vendor/bundle/
+#   - vendor/cache/
+#   - vendor/gems/
+#   - vendor/ruby/
