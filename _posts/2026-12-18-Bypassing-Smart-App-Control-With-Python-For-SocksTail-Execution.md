@@ -1,8 +1,8 @@
 ---
 layout: post
-title:  "Bypassing Smart App Control With Python For SockTail Execution
-date:   2026-11-24 23:42:00 +0000
-categories: ML
+title:  "Bypassing Smart App Control With Python For SockTail Execution"
+date:   2026-12-18 21:36:00 +0000
+categories: OffSec
 tags: [offsec, code-execution-injection]
 ---
 
